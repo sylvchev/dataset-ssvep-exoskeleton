@@ -53,6 +53,8 @@ The stimulation code are used as follows: *ExperimentStart* and *ExperimentStop*
 
 *Duplicate recording.* Until December 2026, *record-[2012.07.11-15.33.08]* was present under both subject 03 and subject 07. It belongs to subject 03: it was made between two other recordings of this subject, and the other recordings of subject 07 were made on 18 July 2012. The copy under subject 07 has been removed.
 
+*Amplitude scale.* The signal values in all files of this repository are in mV, although the GDF headers declare µV and the FIF files declare V. To obtain volts, multiply the values of the FIF and '.pz' files by 0.001. When reading the GDF files with MNE, which applies the declared µV, multiply by 1000. FIF files with the correct scale are available in version 2.0 of the [Zenodo record](https://doi.org/10.5281/zenodo.2392978).
+
 ## Example code
 
 Two example notebooks explain how to [extract covariance matrices](https://gist.github.com/sylvchev/04b0ee8760f30da9d9c9) from the dataset based on the stimulation code and how to use a [Riemannian-based classification](https://gist.github.com/sylvchev/3d7442bcc4d78b419afa) scheme with the extracted spatial covariance matrices. It is also possible to rely on [MNE to open and process](https://gist.github.com/sylvchev/0b8f37252aca85f41f0d) this dataset.
