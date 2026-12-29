@@ -33,7 +33,7 @@ A panel of size 20x30 cm is attached on the left side of the chair, with 3 group
 
 A sequence of trials is proposed to the user. A trial begin by an audio cue indicating which LED to focus on, or to focus on a fixation point set at an equal distance from all LEDs for the reject class. A trial lasts 5 seconds and there is a 3 second pause between each trial. The evaluation is conducted during a session consisting of 32 trials, with 8 trials for each frequency (13Hz, 17Hz and 21Hz) and 8 trials for the reject class, i.e. when the subject is not focusing on any specific blinking LED.
 
-The recording are saved in GDF format [3], the stimulations code for each class are available as time events. There is between 2 and 5 sessions for each user, recorded on different days, by the same operators, on the same hardware and in the same conditions.
+The recording are saved in GDF format [3], the stimulations code for each class are available as time events. There is between 2 and 5 sessions for each user, all recorded on the same day, by the same operators, on the same hardware and in the same conditions.
 
 To allow direct Python processing, a gzip pickle version of the data are also available as '.pz' file. Sample code to use these file is provided below.
 
@@ -48,6 +48,10 @@ The stimulation code used in GDF file are those defined by OpenVibe:
 - Label_03: 33027, 0x00008103
 
 The stimulation code are used as follows: *ExperimentStart* and *ExperimentStop* indicate the begining and the end of the session. A trial start with a *Label_XX* stimulation code indicating the class of the example, there is a 3s pause before the audio cue indicating the stimulus to focus. The audio cue onset is indicated by *VisualStimulationStart*, this is the start of the trial. The end of the trial take place 5s after and is indicated by *VisualStimulationStop*. *Label_00* is for resting class, *Label_01* is for 13Hz stimulation, *Label_02* is for 21Hz stimulation and *Label_03* is for 17Hz stimulation.
+
+## Corrections
+
+*Duplicate recording.* Until December 2026, *record-[2012.07.11-15.33.08]* was present under both subject 03 and subject 07. It belongs to subject 03: it was made between two other recordings of this subject, and the other recordings of subject 07 were made on 18 July 2012. The copy under subject 07 has been removed.
 
 ## Example code
 
