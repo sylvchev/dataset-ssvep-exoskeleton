@@ -1,0 +1,110 @@
+# The visual stimuli of this dataset, and the event code that marks each one.
+#
+# A panel of three groups of four LEDs flashes at 13, 21 and 17 Hz. The codes do
+# not follow the order of the frequencies: Label_02 is 21 Hz, Label_03 is 17 Hz.
+# dct:identifier holds the decimal event code stored in the GDF files.
+#
+# Everything here comes from README.md, which remains the reference. What the
+# README does not say is left out: the colour, brightness and duty cycle of the
+# LEDs, and whether they keep flashing between trials.
+#
+# Terms: SSTIM (https://w3id.org/sstim), an open vocabulary for sensory
+# stimulation. Check this file with:
+#   pip install sstim && sstim validate stimuli.ttl --profile full
+
+@prefix :         <https://github.com/sylvchev/dataset-ssvep-exoskeleton/blob/master/stimuli.ttl#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim:    <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix sstim-v:  <https://w3id.org/sstim/vocab#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+:led-panel a sstim:StimulusSpecification ;
+    rdfs:label "Panel of three groups of four LEDs, flashing at 13, 17 and 21 Hz"@en ;
+    dct:description "The three groups flash on one panel of 20 by 30 cm, to the left of the wheelchair. In each 5 s trial an audio cue asks the subject to look at one group, or at a fixation point at equal distance from all of them (Label_00, event code 33024). A microcontroller drives the LEDs, so the rates do not depend on a screen's refresh rate."@en ;
+    dct:source <https://doi.org/10.5281/zenodo.2392978>, <https://doi.org/10.1016/j.neucom.2016.01.007> ;
+    sstim:stimulusRegime "determinate" ;
+    sstim:hasSignal :flash-13hz, :flash-21hz, :flash-17hz ;
+    sstim:hasStimulusChannel :label-01, :label-02, :label-03 .
+
+# --- Label_01, event code 33025: 13 Hz -------------------------------------
+
+:label-01 a sstim-ex:StimulusChannel ;
+    rdfs:label "Label_01: LEDs flashing at 13 Hz"@en ;
+    dct:identifier "33025" ;
+    sstim-ex:hasFlickerRateHz "13.0"^^xsd:decimal ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementNearbyEnvironment ;
+    sstim-ex:hasStimulusPattern sstim-ex:patternBlinking ;
+    sstim-ex:channelRole sstim-ex:roleIntendedIntervention ;
+    sstim-ex:hasComfortBoundary sstim-ex:boundaryPhotosensitivity ;
+    sstim:hasSignalRendering :light-13hz .
+
+:flash-13hz a sstim:StimulationSignal ;
+    rdfs:label "13 Hz flashing, on and off"@en ;
+    sstim:hasSignalShape sstim-v:shapeSquare ;
+    sstim:hzMin "13.0"^^xsd:decimal ;
+    sstim:hzMax "13.0"^^xsd:decimal .
+
+:light-13hz a sstim:SignalRendering ;
+    rdfs:label "LED light flashing at 13 Hz"@en ;
+    sstim:rendersSignal :flash-13hz ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical .
+
+# --- Label_02, event code 33026: 21 Hz -------------------------------------
+
+:label-02 a sstim-ex:StimulusChannel ;
+    rdfs:label "Label_02: LEDs flashing at 21 Hz"@en ;
+    dct:identifier "33026" ;
+    sstim-ex:hasFlickerRateHz "21.0"^^xsd:decimal ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementNearbyEnvironment ;
+    sstim-ex:hasStimulusPattern sstim-ex:patternBlinking ;
+    sstim-ex:channelRole sstim-ex:roleIntendedIntervention ;
+    sstim-ex:hasComfortBoundary sstim-ex:boundaryPhotosensitivity ;
+    sstim:hasSignalRendering :light-21hz .
+
+:flash-21hz a sstim:StimulationSignal ;
+    rdfs:label "21 Hz flashing, on and off"@en ;
+    sstim:hasSignalShape sstim-v:shapeSquare ;
+    sstim:hzMin "21.0"^^xsd:decimal ;
+    sstim:hzMax "21.0"^^xsd:decimal .
+
+:light-21hz a sstim:SignalRendering ;
+    rdfs:label "LED light flashing at 21 Hz"@en ;
+    sstim:rendersSignal :flash-21hz ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical .
+
+# --- Label_03, event code 33027: 17 Hz -------------------------------------
+
+:label-03 a sstim-ex:StimulusChannel ;
+    rdfs:label "Label_03: LEDs flashing at 17 Hz"@en ;
+    dct:identifier "33027" ;
+    sstim-ex:hasFlickerRateHz "17.0"^^xsd:decimal ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementNearbyEnvironment ;
+    sstim-ex:hasStimulusPattern sstim-ex:patternBlinking ;
+    sstim-ex:channelRole sstim-ex:roleIntendedIntervention ;
+    sstim-ex:hasComfortBoundary sstim-ex:boundaryPhotosensitivity ;
+    sstim:hasSignalRendering :light-17hz .
+
+:flash-17hz a sstim:StimulationSignal ;
+    rdfs:label "17 Hz flashing, on and off"@en ;
+    sstim:hasSignalShape sstim-v:shapeSquare ;
+    sstim:hzMin "17.0"^^xsd:decimal ;
+    sstim:hzMax "17.0"^^xsd:decimal .
+
+:light-17hz a sstim:SignalRendering ;
+    rdfs:label "LED light flashing at 17 Hz"@en ;
+    sstim:rendersSignal :flash-17hz ;
+    sstim:rendersOntoParameter sstim-v:paramLuminance ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical .

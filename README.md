@@ -49,6 +49,19 @@ The stimulation code used in GDF file are those defined by OpenVibe:
 
 The stimulation code are used as follows: *ExperimentStart* and *ExperimentStop* indicate the begining and the end of the session. A trial start with a *Label_XX* stimulation code indicating the class of the example, there is a 3s pause before the audio cue indicating the stimulus to focus. The audio cue onset is indicated by *VisualStimulationStart*, this is the start of the trial. The end of the trial take place 5s after and is indicated by *VisualStimulationStop*. *Label_00* is for resting class, *Label_01* is for 13Hz stimulation, *Label_02* is for 21Hz stimulation and *Label_03* is for 17Hz stimulation.
 
+Note that the labels do not follow the order of the frequencies. The file [`stimuli.ttl`](stimuli.ttl) gives the same mapping in machine-readable form (RDF, using the terms of [SSTIM](https://w3id.org/sstim), an open vocabulary for sensory stimulation), so that a script can read it instead of copying it by hand:
+
+```python
+from rdflib import Graph
+
+rows = Graph().parse("stimuli.ttl").query("""
+    PREFIX dct: <http://purl.org/dc/terms/>
+    PREFIX sstim-ex: <https://w3id.org/sstim/exposure#>
+    SELECT ?code ?hz { ?led dct:identifier ?code ; sstim-ex:hasFlickerRateHz ?hz }""")
+print({int(code): float(hz) for code, hz in rows})
+# {33025: 13.0, 33026: 21.0, 33027: 17.0}, in any order
+```
+
 ## Corrections
 
 *Duplicate recording.* Until December 2026, *record-[2012.07.11-15.33.08]* was present under both subject 03 and subject 07. It belongs to subject 03: it was made between two other recordings of this subject, and the other recordings of subject 07 were made on 18 July 2012. The copy under subject 07 has been removed.
